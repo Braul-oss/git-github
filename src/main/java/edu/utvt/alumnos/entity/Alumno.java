@@ -7,6 +7,10 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * Representa un alumno registrado en el sistema académico.
+ * Contiene información personal, académica y de contacto.
+ */
 @Data
 @Entity
 @Table(name = "alumnos", indexes = {
@@ -16,10 +20,16 @@ import java.time.LocalDateTime;
 })
 public class Alumno {
 
+    /**
+     * Identificador único del alumno generado por la base de datos.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
+    /**
+     * Matrícula única asignada al alumno.
+     */
     @Column(length = 20, nullable = false, unique = true)
     private String matricula;
 
